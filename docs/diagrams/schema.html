@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Star schema</title>
+<style>
+  body { margin: 0; background: #fff; }
+  text { font-family: Helvetica, Arial, sans-serif; fill: #111827; font-size: 12px; }
+  .head { font-size: 14px; font-weight: bold; fill: #fff; }
+  .key { font-weight: bold; }
+  .fk { fill: #0f4c81; font-weight: bold; }
+  .note { fill: #6b7280; font-size: 11px; }
+</style></head>
+<body>
+<svg width="1100" height="660" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+  <!-- links -->
+  <g stroke="#0f4c81" stroke-width="1.6" fill="none">
+    <path d="M260,120 C330,120 330,175 400,175"/>   <!-- date -->
+    <path d="M840,120 C770,120 770,195 700,195"/>   <!-- season -->
+    <path d="M840,470 C770,470 770,215 700,215"/>   <!-- league -->
+    <path d="M260,420 C330,420 330,235 400,235"/>   <!-- team home -->
+    <path d="M260,440 C340,440 340,255 400,255"/>   <!-- team away -->
+  </g>
+  <text x="272" y="486" class="note">home_team_key</text>
+  <text x="272" y="502" class="note">away_team_key</text>
+  <text x="272" y="518" class="note">(dim_team used twice)</text>
+
+  <!-- fact -->
+  <rect x="400" y="130" width="300" height="490" rx="8" fill="#fff" stroke="#0f4c81" stroke-width="2"/>
+  <rect x="400" y="130" width="300" height="34" rx="8" fill="#0f4c81"/>
+  <text x="414" y="152" class="head">fact_match   (38,523 rows)</text>
+  <text x="414" y="180" class="key">match_key  PK</text>
+  <text x="414" y="200" class="fk">date_key → dim_date</text>
+  <text x="414" y="220" class="fk">season_key → dim_season</text>
+  <text x="414" y="240" class="fk">league_key → dim_league</text>
+  <text x="414" y="260" class="fk">home_team_key → dim_team</text>
+  <text x="414" y="280" class="fk">away_team_key → dim_team</text>
+  <text x="414" y="304">source (csv | api), <tspan class="fk">crowd_period</tspan>  (BR1)</text>
+  <text x="414" y="324">home_goals, away_goals, goal_difference</text>
+  <text x="414" y="344">result (H / D / A)</text>
+  <text x="414" y="364">home_points, away_points          (BR4)</text>
+  <text x="414" y="384">is_home_win, is_draw, is_away_win</text>
+  <text x="414" y="404">home/away: shots, shots_on_target</text>
+  <text x="414" y="424">home/away: fouls, yellow, red</text>
+  <text x="414" y="448">odds_home, odds_draw, odds_away  (BR3)</text>
+  <text x="414" y="468">odds_source</text>
+  <text x="414" y="488">prob_home, prob_draw, prob_away  (BR2)</text>
+  <text x="414" y="508">bookmaker_margin</text>
+  <rect x="410" y="530" width="280" height="76" rx="6" fill="#eef4fb"/>
+  <text x="420" y="551" class="key">Grain: one row per finished</text>
+  <text x="420" y="569" class="key">league match.</text>
+  <text x="420" y="589" class="note">Cancelled / postponed matches are</text>
+  <text x="420" y="602" class="note">quarantined; future matches are not facts.</text>
+
+  <!-- dim_date -->
+  <rect x="20" y="40" width="240" height="220" rx="8" fill="#fff" stroke="#9ca3af"/>
+  <rect x="20" y="40" width="240" height="32" rx="8" fill="#374151"/>
+  <text x="34" y="61" class="head">dim_date   (7,804)</text>
+  <text x="34" y="92" class="key">date_key  PK  (yyyymmdd)</text>
+  <text x="34" y="112">full_date, year, month, month_name</text>
+  <text x="34" y="132">day, day_of_week, day_name</text>
+  <text x="34" y="152">is_weekend</text>
+  <text x="34" y="180" class="note">The crowd period is not here: it depends</text>
+  <text x="34" y="196" class="note">on the league too, so it is on fact_match</text>
+  <text x="34" y="212" class="note">(windows: seeds/closed_doors.csv).</text>
+
+  <!-- dim_season -->
+  <rect x="840" y="40" width="240" height="180" rx="8" fill="#fff" stroke="#9ca3af"/>
+  <rect x="840" y="40" width="240" height="32" rx="8" fill="#374151"/>
+  <text x="854" y="61" class="head">dim_season   (22)</text>
+  <text x="854" y="92" class="key">season_key  PK  (start year)</text>
+  <text x="854" y="112">season_label  (e.g. 2020/21)</text>
+  <text x="854" y="132">start_date, end_date</text>
+  <text x="854" y="152">pct_closed_doors</text>
+  <text x="854" y="176" class="note">season comes from the source,</text>
+  <text x="854" y="192" class="note">not the date (BR5): 2019/20</text>
+  <text x="854" y="208" class="note">ended in August 2020</text>
+
+  <!-- dim_league -->
+  <rect x="840" y="400" width="240" height="140" rx="8" fill="#fff" stroke="#9ca3af"/>
+  <rect x="840" y="400" width="240" height="32" rx="8" fill="#374151"/>
+  <text x="854" y="421" class="head">dim_league   (5)</text>
+  <text x="854" y="452" class="key">league_key  PK  (E0, D1, …)</text>
+  <text x="854" y="472">league_name</text>
+  <text x="854" y="492">country</text>
+  <text x="854" y="520" class="note">Premier League, Bundesliga, Serie A,</text>
+  <text x="854" y="534" class="note">La Liga, Ligue 1</text>
+
+  <!-- dim_team -->
+  <rect x="20" y="320" width="240" height="300" rx="8" fill="#fff" stroke="#9ca3af"/>
+  <rect x="20" y="320" width="240" height="32" rx="8" fill="#374151"/>
+  <text x="34" y="341" class="head">dim_team   (210)</text>
+  <text x="34" y="372" class="key">team_key  PK  (e.g. E0:Arsenal)</text>
+  <text x="34" y="392">team_name (display)</text>
+  <text x="34" y="412">couk_name, api_name</text>
+  <text x="34" y="432">league_key, country</text>
+  <text x="34" y="452">stadium, city</text>
+  <text x="34" y="472" class="fk">capacity  (from Wikipedia)</text>
+  <text x="34" y="492">capacity_match (venue | team name)</text>
+  <text x="34" y="512">in_current_season</text>
+  <text x="34" y="540" class="note">Built from seeds/team_mapping.csv</text>
+  <text x="34" y="555" class="note">(co.uk name ↔ API name), joined to the</text>
+  <text x="34" y="570" class="note">API teams and Wikipedia stadiums.</text>
+  <text x="34" y="595" class="note">Natural keys: the same on every run.</text>
+</svg>
+</body></html>

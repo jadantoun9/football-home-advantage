@@ -1,0 +1,13 @@
+.env
+data/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+logs/
+.pytest_cache/
+
+# football-data.co.uk terms: private use only, so none of its files go to the public repository
+# (the pipeline downloads them; the tests write synthetic ones, see tests/fixtures/couk_sample.py)
+docs/proof/football_data_co_uk.csv
+docs/DSC620 Proposal.pdf

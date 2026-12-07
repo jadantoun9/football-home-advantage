@@ -1,0 +1,21 @@
+# Data-test findings we reviewed and accepted (src/quality/checks.py).
+# A failing row that matches a line here is shown as "accepted", with the reason; any other failing row is NEW.
+# Accepting a finding does not change what the test does: a quarantined row is still set aside, and a
+# stop test always stops. It only says that a person looked at it and knows why it happens.
+# record_key: the key the test reports; * matches any text, [1-5] any one character in the range.
+test,record_key,reason,accepted_on
+T03,api|564698,Rayo Vallecano vs Athletic was cancelled: correctly set aside until it is played,2026-11-23
+T10,F1 2019,Ligue 1 2019/20 was cancelled by COVID after 279 matches: the data is correct,2026-11-23
+T13,F1:Monaco,Monaco's stadium is not on Wikipedia's list of stadiums in France: no capacity to take,2026-11-23
+T17,F1|2005-*,The Ligue 1 files for 2005/06 and 2006/07 have no fouls column: missing in the source,2026-11-23
+T17,F1|2006-*,The Ligue 1 files for 2005/06 and 2006/07 have no fouls column: missing in the source,2026-11-23
+T17,F1|2007-0[1-5]-*,The Ligue 1 files for 2005/06 and 2006/07 have no fouls column: missing in the source,2026-11-23
+T17,I1|2005-10-26|Lazio|Chievo,Cards and fouls missing in the source CSV for this match; the result is there,2026-11-23
+T17,I1|2005-12-04|*,Cards and fouls missing in the source CSV for this matchday; the results are there,2026-11-23
+T17,I1|2005-12-11|Messina|Chievo,Cards and fouls missing in the source CSV for this match; the result is there,2026-11-23
+T17,F1|2011-09-18|Lyon|Marseille,Cards and fouls missing in the source CSV for this match; the result is there,2026-11-23
+T17,F1|2011-12-17|Caen|Nancy,Cards and fouls missing in the source CSV for this match; the result is there,2026-11-23
+T17,I1|2012-09-23|Cagliari|Roma,Cards and fouls missing in the source CSV for this match; the result is there,2026-11-23
+T17,I1|2015-03-02|Roma|Juventus,Cards and fouls missing in the source CSV for this match; the result is there,2026-11-23
+T17,F1|2017-04-16|Bastia|Lyon,Cards and fouls missing in the source CSV for this match; the result is there,2026-11-23
+T17,D1|2024-12-14|Union Berlin|Bochum,Cards and fouls missing in the source CSV for this match; the result is there,2026-11-23

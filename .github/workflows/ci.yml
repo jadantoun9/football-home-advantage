@@ -1,0 +1,21 @@
+# Extension 1 - Continuous integration: on every push, run the unit tests and a small end-to-end run
+# of the pipeline on the sample files in tests/fixtures (no API key, no internet needed).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests and end-to-end run on sample data
+        run: pytest -v

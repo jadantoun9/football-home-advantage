@@ -1,0 +1,68 @@
+# Extension 2 - Scheduling: run the whole pipeline every day at 06:00 UTC.
+# The data/ folder (raw files, watermarks, warehouse with the etl_run_log table) is kept between runs
+# in the GitHub Actions cache, so each daily run is incremental. The API key is a repository secret.
+# Every new version of a raw file is also archived in Cloudflare R2 when the R2_* secrets are set, and after
+# each run the warehouse and the log are published there for the dashboard (python dashboard/app.py --remote).
+name: Daily pipeline
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:   # also allows a manual run from the Actions tab
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore data from the previous run
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: pipeline-data-${{ github.run_id }}
+          restore-keys: pipeline-data-
+
+      - name: Run the pipeline
+        env:
+          FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
+          # optional raw-file archive in Cloudflare R2; off while these secrets are not set
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python run_pipeline.py
+
+      - name: Show the run log
+        if: always()
+        run: |
+          python -c "import duckdb; print(duckdb.connect('data/warehouse.duckdb', read_only=True).sql('SELECT run_id, status, rows_loaded, rows_quarantined, message FROM etl_run_log ORDER BY started_at DESC LIMIT 10'))"
+
+      - name: Publish the warehouse and the log to R2 (read by the dashboard with --remote)
+        if: always()   # a failed run is published too: the dashboard shows it in red
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python -m src.extract.archive publish
+
+      - name: Save data for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: pipeline-data-${{ github.run_id }}
+
+      - name: Keep the log file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-log-${{ github.run_id }}
+          path: logs/

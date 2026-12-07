@@ -1,0 +1,211 @@
+league_code,couk_name,api_name,api_short_name
+E0,Arsenal,Arsenal FC,Arsenal
+E0,Aston Villa,Aston Villa FC,Aston Villa
+E0,Birmingham,,
+E0,Blackburn,,
+E0,Blackpool,,
+E0,Bolton,,
+E0,Bournemouth,AFC Bournemouth,Bournemouth
+E0,Brentford,Brentford FC,Brentford
+E0,Brighton,Brighton & Hove Albion FC,Brighton Hove
+E0,Burnley,,
+E0,Cardiff,,
+E0,Charlton,,
+E0,Chelsea,Chelsea FC,Chelsea
+E0,Coventry,Coventry City FC,Coventry City
+E0,Crystal Palace,Crystal Palace FC,Crystal Palace
+E0,Derby,,
+E0,Everton,Everton FC,Everton
+E0,Fulham,Fulham FC,Fulham
+E0,Huddersfield,,
+E0,Hull,Hull City AFC,Hull City
+E0,Ipswich,Ipswich Town FC,Ipswich Town
+E0,Leeds,Leeds United FC,Leeds United
+E0,Leicester,,
+E0,Liverpool,Liverpool FC,Liverpool
+E0,Luton,,
+E0,Man City,Manchester City FC,Man City
+E0,Man United,Manchester United FC,Man United
+E0,Middlesbrough,,
+E0,Newcastle,Newcastle United FC,Newcastle
+E0,Norwich,,
+E0,Nott'm Forest,Nottingham Forest FC,Nottingham
+E0,Portsmouth,,
+E0,QPR,,
+E0,Reading,,
+E0,Sheffield United,,
+E0,Southampton,,
+E0,Stoke,,
+E0,Sunderland,Sunderland AFC,Sunderland
+E0,Swansea,,
+E0,Tottenham,Tottenham Hotspur FC,Tottenham
+E0,Watford,,
+E0,West Brom,,
+E0,West Ham,,
+E0,Wigan,,
+E0,Wolves,,
+D1,Aachen,,
+D1,Augsburg,FC Augsburg,Augsburg
+D1,Bayern Munich,FC Bayern München,Bayern
+D1,Bielefeld,,
+D1,Bochum,,
+D1,Braunschweig,,
+D1,Cottbus,,
+D1,Darmstadt,,
+D1,Dortmund,Borussia Dortmund,Dortmund
+D1,Duisburg,,
+D1,Ein Frankfurt,Eintracht Frankfurt,Frankfurt
+D1,Elversberg,SV 07 Elversberg,Elversberg
+D1,FC Koln,1. FC Köln,1. FC Köln
+D1,Fortuna Dusseldorf,,
+D1,Freiburg,SC Freiburg,Freiburg
+D1,Greuther Furth,,
+D1,Hamburg,Hamburger SV,HSV
+D1,Hannover,,
+D1,Hansa Rostock,,
+D1,Heidenheim,,
+D1,Hertha,,
+D1,Hoffenheim,TSG 1899 Hoffenheim,Hoffenheim
+D1,Holstein Kiel,,
+D1,Ingolstadt,,
+D1,Kaiserslautern,,
+D1,Karlsruhe,,
+D1,Leverkusen,Bayer 04 Leverkusen,Leverkusen
+D1,M'gladbach,Borussia Mönchengladbach,M'gladbach
+D1,Mainz,1. FSV Mainz 05,Mainz
+D1,Nurnberg,,
+D1,Paderborn,SC Paderborn 07,SC Paderborn
+D1,RB Leipzig,RB Leipzig,RB Leipzig
+D1,Schalke 04,FC Schalke 04,Schalke
+D1,St Pauli,,
+D1,Stuttgart,VfB Stuttgart,Stuttgart
+D1,Union Berlin,1. FC Union Berlin,Union Berlin
+D1,Werder Bremen,SV Werder Bremen,Bremen
+D1,Wolfsburg,,
+I1,Ascoli,,
+I1,Atalanta,Atalanta BC,Atalanta
+I1,Bari,,
+I1,Benevento,,
+I1,Bologna,Bologna FC 1909,Bologna
+I1,Brescia,,
+I1,Cagliari,Cagliari Calcio,Cagliari
+I1,Carpi,,
+I1,Catania,,
+I1,Cesena,,
+I1,Chievo,,
+I1,Como,Como 1907,Como 1907
+I1,Cremonese,,
+I1,Crotone,,
+I1,Empoli,,
+I1,Fiorentina,ACF Fiorentina,Fiorentina
+I1,Frosinone,Frosinone Calcio,Frosinone
+I1,Genoa,Genoa CFC,Genoa
+I1,Inter,FC Internazionale Milano,Inter
+I1,Juventus,Juventus FC,Juventus
+I1,Lazio,SS Lazio,Lazio
+I1,Lecce,US Lecce,Lecce
+I1,Livorno,,
+I1,Messina,,
+I1,Milan,AC Milan,Milan
+I1,Monza,AC Monza,Monza
+I1,Napoli,SSC Napoli,Napoli
+I1,Novara,,
+I1,Palermo,,
+I1,Parma,Parma Calcio 1913,Parma
+I1,Pescara,,
+I1,Pisa,,
+I1,Reggina,,
+I1,Roma,AS Roma,Roma
+I1,Salernitana,,
+I1,Sampdoria,,
+I1,Sassuolo,US Sassuolo Calcio,Sassuolo
+I1,Siena,,
+I1,Spal,,
+I1,Spezia,,
+I1,Torino,Torino FC,Torino
+I1,Treviso,,
+I1,Udinese,Udinese Calcio,Udinese
+I1,Venezia,Venezia FC,Venezia FC
+I1,Verona,,
+SP1,Alaves,Deportivo Alavés,Alavés
+SP1,Almeria,,
+SP1,Ath Bilbao,Athletic Club,Athletic
+SP1,Ath Madrid,Club Atlético de Madrid,Atleti
+SP1,Barcelona,FC Barcelona,Barça
+SP1,Betis,Real Betis Balompié,Real Betis
+SP1,Cadiz,,
+SP1,Celta,RC Celta de Vigo,Celta
+SP1,Cordoba,,
+SP1,Eibar,,
+SP1,Elche,Elche CF,Elche
+SP1,Espanol,RCD Espanyol de Barcelona,Espanyol
+SP1,Getafe,Getafe CF,Getafe
+SP1,Gimnastic,,
+SP1,Girona,,
+SP1,Granada,,
+SP1,Hercules,,
+SP1,Huesca,,
+SP1,La Coruna,RC Deportivo La Coruña,Deportivo
+SP1,Las Palmas,,
+SP1,Leganes,,
+SP1,Levante,Levante UD,Levante
+SP1,Malaga,Málaga CF,Málaga
+SP1,Mallorca,,
+SP1,Murcia,,
+SP1,Numancia,,
+SP1,Osasuna,CA Osasuna,Osasuna
+SP1,Oviedo,,
+SP1,Real Madrid,Real Madrid CF,Real Madrid
+SP1,Recreativo,,
+SP1,Santander,Real Racing Club de Santander,Santander
+SP1,Sevilla,Sevilla FC,Sevilla FC
+SP1,Sociedad,Real Sociedad de Fútbol,Real Sociedad
+SP1,Sp Gijon,,
+SP1,Tenerife,,
+SP1,Valencia,Valencia CF,Valencia
+SP1,Valladolid,,
+SP1,Vallecano,Rayo Vallecano de Madrid,Rayo Vallecano
+SP1,Villarreal,Villarreal CF,Villarreal
+SP1,Xerez,,
+SP1,Zaragoza,,
+F1,Ajaccio,,
+F1,Ajaccio GFCO,,
+F1,Amiens,,
+F1,Angers,Angers SCO,Angers SCO
+F1,Arles,,
+F1,Auxerre,AJ Auxerre,Auxerre
+F1,Bastia,,
+F1,Bordeaux,,
+F1,Boulogne,,
+F1,Brest,Stade Brestois 29,Brest
+F1,Caen,,
+F1,Clermont,,
+F1,Dijon,,
+F1,Evian Thonon Gaillard,,
+F1,Grenoble,,
+F1,Guingamp,,
+F1,Le Havre,Le Havre AC,Le Havre
+F1,Le Mans,Le Mans FC,Le Mans
+F1,Lens,Racing Club de Lens,RC Lens
+F1,Lille,Lille OSC,Lille
+F1,Lorient,FC Lorient,Lorient
+F1,Lyon,Olympique Lyonnais,Olympique Lyon
+F1,Marseille,Olympique de Marseille,Marseille
+F1,Metz,,
+F1,Monaco,AS Monaco FC,Monaco
+F1,Montpellier,,
+F1,Nancy,,
+F1,Nantes,,
+F1,Nice,OGC Nice,Nice
+F1,Nimes,,
+F1,Paris FC,Paris FC,Paris FC
+F1,Paris SG,Paris Saint-Germain FC,PSG
+F1,Reims,,
+F1,Rennes,Stade Rennais FC 1901,Stade Rennais
+F1,Sedan,,
+F1,Sochaux,,
+F1,St Etienne,,
+F1,Strasbourg,RC Strasbourg Alsace,Strasbourg
+F1,Toulouse,Toulouse FC,Toulouse
+F1,Troyes,ES Troyes AC,Troyes
+F1,Valenciennes,,

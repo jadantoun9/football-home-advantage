@@ -1,0 +1,184 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Architecture</title>
+<style>
+  body { margin: 0; background: #fff; font-family: Helvetica, Arial, sans-serif; }
+  text { font-family: Helvetica, Arial, sans-serif; fill: #111827; }
+  .layer { font-size: 13px; font-weight: bold; fill: #0f4c81; letter-spacing: .5px; }
+  .title { font-size: 14px; font-weight: bold; }
+  .small { font-size: 11.5px; fill: #374151; }
+  .mono { font-family: Menlo, Courier, monospace; font-size: 11px; fill: #111827; }
+</style></head>
+<body>
+<svg width="1400" height="640" viewBox="0 0 1400 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f4c81"/>
+    </marker>
+  </defs>
+
+  <!-- layer bands -->
+  <rect x="10" y="10" width="200" height="520" rx="10" fill="#f8fafc" stroke="#e5e7eb"/>
+  <rect x="235" y="10" width="225" height="520" rx="10" fill="#f8fafc" stroke="#e5e7eb"/>
+  <rect x="485" y="10" width="300" height="520" rx="10" fill="#eef4fb" stroke="#c9dcf0"/>
+  <rect x="810" y="10" width="200" height="520" rx="10" fill="#fdf2ea" stroke="#f3d3bd"/>
+  <rect x="1035" y="10" width="200" height="520" rx="10" fill="#eef4fb" stroke="#c9dcf0"/>
+  <rect x="1260" y="10" width="130" height="520" rx="10" fill="#f8fafc" stroke="#e5e7eb"/>
+  <text x="110" y="36" class="layer" text-anchor="middle">SOURCES</text>
+  <text x="347" y="36" class="layer" text-anchor="middle">EXTRACT → RAW</text>
+  <text x="635" y="36" class="layer" text-anchor="middle">TRANSFORM (STAGING)</text>
+  <text x="910" y="36" class="layer" text-anchor="middle">TEST</text>
+  <text x="1135" y="36" class="layer" text-anchor="middle">LOAD (WAREHOUSE)</text>
+  <text x="1325" y="36" class="layer" text-anchor="middle">SERVE</text>
+
+  <!-- sources -->
+  <g>
+    <rect x="25" y="60" width="170" height="110" rx="8" fill="#fff" stroke="#0f4c81"/>
+    <text x="40" y="84" class="title">football-data.co.uk</text>
+    <text x="40" y="104" class="small">File · CSV per league/season</text>
+    <text x="40" y="122" class="small">2005/06 → today</text>
+    <text x="40" y="140" class="small">results, cards, odds</text>
+    <text x="40" y="158" class="small">no key · twice a week</text>
+
+    <rect x="25" y="200" width="170" height="110" rx="8" fill="#fff" stroke="#0f4c81"/>
+    <text x="40" y="224" class="title">football-data.org</text>
+    <text x="40" y="244" class="small">API · REST / JSON</text>
+    <text x="40" y="262" class="small">current season, teams</text>
+    <text x="40" y="280" class="small">key in .env · 10 req/min</text>
+    <text x="40" y="298" class="small">live, every matchday</text>
+
+    <rect x="25" y="340" width="170" height="110" rx="8" fill="#fff" stroke="#0f4c81"/>
+    <text x="40" y="364" class="title">Wikipedia</text>
+    <text x="40" y="384" class="small">Web page · HTML tables</text>
+    <text x="40" y="402" class="small">stadium capacities</text>
+    <text x="40" y="420" class="small">robots.txt checked</text>
+    <text x="40" y="438" class="small">refreshed every 7 days</text>
+  </g>
+
+  <!-- extract + raw -->
+  <rect x="250" y="60" width="195" height="170" rx="8" fill="#fff" stroke="#0f4c81"/>
+  <text x="264" y="84" class="title">src/extract/</text>
+  <text x="264" y="106" class="small">one module per source</text>
+  <text x="264" y="126" class="small">retries + backoff, 429 handling</text>
+  <text x="264" y="146" class="small">rate limit, honest User-Agent</text>
+  <text x="264" y="166" class="small">incremental: watermark,</text>
+  <text x="264" y="184" class="small">  3-day overlap, 14-day look-ahead</text>
+  <text x="264" y="204" class="small">finished seasons downloaded once</text>
+
+  <rect x="250" y="260" width="195" height="190" rx="8" fill="#fff" stroke="#0f4c81" stroke-dasharray="5,3"/>
+  <text x="264" y="284" class="title">data/raw/  (untouched)</text>
+  <text x="264" y="306" class="mono">football_data_co_uk/*.csv</text>
+  <text x="264" y="324" class="mono">football_data_org/*.json</text>
+  <text x="264" y="342" class="mono">wikipedia_stadiums/*.html</text>
+  <text x="264" y="366" class="mono">manifest.csv</text>
+  <text x="264" y="384" class="small">  source, URL, time, records, hash</text>
+  <text x="264" y="408" class="mono">state/watermarks.json</text>
+  <text x="264" y="430" class="small">110 CSV · 20 JSON · 5 HTML</text>
+
+  <rect x="250" y="460" width="195" height="66" rx="8" fill="#fff" stroke="#0f4c81" stroke-dasharray="5,3"/>
+  <text x="264" y="481" class="title">Cloudflare R2 archive</text>
+  <text x="264" y="499" class="small">every version, dated, never</text>
+  <text x="264" y="516" class="small">overwritten · restore any day</text>
+
+  <!-- staging -->
+  <rect x="500" y="60" width="270" height="164" rx="8" fill="#fff" stroke="#0f4c81"/>
+  <text x="514" y="84" class="title">Staging: one table per source</text>
+  <text x="514" y="104" class="mono">stg_matches_history  38,523</text>
+  <text x="514" y="120" class="mono">stg_matches_live      1,752</text>
+  <text x="514" y="136" class="mono">stg_teams                96</text>
+  <text x="514" y="152" class="mono">stg_stadiums            478</text>
+  <text x="514" y="168" class="mono">stg_team_mapping        210</text>
+  <text x="514" y="184" class="mono">stg_closed_doors         13</text>
+  <text x="514" y="208" class="small">rename · cast · placeholders → NULL · dedupe</text>
+
+  <rect x="500" y="236" width="215" height="90" rx="8" fill="#fff" stroke="#9ca3af"/>
+  <text x="514" y="257" class="title">seeds/ (hand-checked, in git)</text>
+  <text x="514" y="277" class="mono">team_mapping.csv</text>
+  <text x="514" y="294" class="mono">stadium_aliases.csv</text>
+  <text x="514" y="311" class="mono">closed_doors.csv</text>
+
+  <rect x="500" y="340" width="270" height="170" rx="8" fill="#fff" stroke="#0f4c81"/>
+  <text x="514" y="364" class="title">Joins + business rules</text>
+  <text x="514" y="386" class="small">J1 history × mapping (row count checked)</text>
+  <text x="514" y="404" class="small">J2 live × mapping, live × history</text>
+  <text x="514" y="422" class="small">J3 teams × stadiums (venue, then name)</text>
+  <text x="514" y="444" class="small">BR1 crowd period · BR2 fair probabilities</text>
+  <text x="514" y="462" class="small">BR3 odds priority · BR4 points · BR5 season</text>
+  <text x="514" y="486" class="mono">int_matches · int_teams</text>
+  <text x="514" y="502" class="mono">int_reconciliation</text>
+
+  <!-- tests -->
+  <rect x="825" y="60" width="170" height="250" rx="8" fill="#fff" stroke="#e07b39"/>
+  <text x="839" y="84" class="title">src/quality/</text>
+  <text x="839" y="106" class="small">18 tests on every run</text>
+  <text x="839" y="130" class="small" font-weight="bold">stop</text>
+  <text x="839" y="148" class="small">unique key, relationships,</text>
+  <text x="839" y="164" class="small">rows add up</text>
+  <text x="839" y="188" class="small" font-weight="bold">quarantine</text>
+  <text x="839" y="205" class="small">nulls, accepted values,</text>
+  <text x="839" y="220" class="small">consistency, ranges, mapping,</text>
+  <text x="839" y="235" class="small">API and CSV agree</text>
+  <text x="839" y="258" class="small" font-weight="bold">warn</text>
+  <text x="839" y="275" class="small">match counts, capacity,</text>
+  <text x="839" y="290" class="small">cards, freshness</text>
+
+  <rect x="825" y="340" width="170" height="110" rx="8" fill="#fff" stroke="#e07b39" stroke-dasharray="5,3"/>
+  <text x="839" y="364" class="title">quarantine</text>
+  <text x="839" y="386" class="small">row, test, reason, record</text>
+  <text x="839" y="410" class="title">data_test_results</text>
+  <text x="839" y="432" class="small">one row per test per run</text>
+
+  <!-- warehouse -->
+  <rect x="1050" y="60" width="170" height="250" rx="8" fill="#fff" stroke="#0f4c81" stroke-width="2"/>
+  <text x="1064" y="84" class="title">DuckDB star schema</text>
+  <text x="1064" y="108" class="mono">fact_match  38,523</text>
+  <text x="1064" y="128" class="small">grain: one finished</text>
+  <text x="1064" y="144" class="small">league match</text>
+  <text x="1064" y="170" class="mono">dim_date     7,804</text>
+  <text x="1064" y="188" class="mono">dim_season      22</text>
+  <text x="1064" y="206" class="mono">dim_league       5</text>
+  <text x="1064" y="224" class="mono">dim_team       210</text>
+  <text x="1064" y="250" class="small">rebuilt in one transaction:</text>
+  <text x="1064" y="266" class="small">a re-run gives identical</text>
+  <text x="1064" y="282" class="small">tables (fingerprints)</text>
+
+  <rect x="1050" y="340" width="170" height="70" rx="8" fill="#fff" stroke="#9ca3af"/>
+  <text x="1064" y="364" class="title">etl_run_log</text>
+  <text x="1064" y="384" class="small">start, end, status, rows,</text>
+  <text x="1064" y="400" class="small">fingerprint per run</text>
+
+  <!-- serve -->
+  <rect x="1270" y="60" width="110" height="250" rx="8" fill="#fff" stroke="#0f4c81"/>
+  <text x="1325" y="84" class="title" text-anchor="middle">Dash</text>
+  <text x="1325" y="104" class="small" text-anchor="middle">dashboard/</text>
+  <text x="1325" y="120" class="small" text-anchor="middle">app.py</text>
+  <text x="1325" y="150" class="small" text-anchor="middle">2 tabs:</text>
+  <text x="1325" y="168" class="small" text-anchor="middle">6 charts +</text>
+  <text x="1325" y="184" class="small" text-anchor="middle">pipeline health</text>
+  <text x="1325" y="214" class="small" text-anchor="middle">8 callbacks;</text>
+  <text x="1325" y="232" class="small" text-anchor="middle">refresh after</text>
+  <text x="1325" y="248" class="small" text-anchor="middle">each run</text>
+  <text x="1325" y="278" class="small" text-anchor="middle">read-only</text>
+
+  <!-- arrows -->
+  <g stroke="#0f4c81" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+    <path d="M195,115 L248,130"/>
+    <path d="M195,255 L248,170"/>
+    <path d="M195,395 L248,205"/>
+    <path d="M347,230 L347,258"/>
+    <path d="M347,450 L347,458"/>
+    <path d="M445,330 L498,150"/>
+    <path d="M745,224 L745,338"/>
+    <path d="M607,326 L607,338"/>
+    <path d="M770,425 L823,200"/>
+    <path d="M995,185 L1048,185"/>
+    <path d="M910,310 L910,338"/>
+    <path d="M1220,185 L1268,185"/>
+  </g>
+
+  <!-- orchestration band -->
+  <rect x="10" y="550" width="1380" height="80" rx="10" fill="#111827"/>
+  <text x="30" y="580" style="fill:#fff;font-size:14px;font-weight:bold">python run_pipeline.py</text>
+  <text x="30" y="602" style="fill:#d1d5db;font-size:12px">one command: extract → transform → quality → load · log file in logs/ · one row in etl_run_log · --skip-extract rebuilds from raw · --full-refresh ignores watermarks</text>
+  <text x="30" y="620" style="fill:#d1d5db;font-size:12px">GitHub Actions: CI (pytest + end-to-end run on sample data, every push) · daily schedule at 06:00 UTC (data/ kept in the Actions cache, key as a secret)</text>
+</svg>
+</body></html>
